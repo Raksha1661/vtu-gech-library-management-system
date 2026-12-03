@@ -69,6 +69,7 @@ public final class DBConnection {
         try (Connection conn = getConnection()) {
             return conn != null && conn.isValid(3);
         } catch (SQLException e) {
+            System.err.println("[DBConnection] Connection check failed: " + e.getMessage());
             return false;
         }
     }
