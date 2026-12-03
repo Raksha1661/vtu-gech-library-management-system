@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department &amp; Semester Book Catalog | VTU GECH Library</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark vtu-navbar sticky-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+            <img src="images/vtu-logo.svg" alt="VTU Logo" width="40" height="40">
+            <div>
+                <div class="fw-bold lh-1">VTU GECH Catalog</div>
+                <small class="text-gold" style="font-size: 0.72rem;">Department &amp; Semester Book Explorer</small>
+            </div>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house-door me-1"></i>Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="library.html"><i class="bi bi-building-columns me-1"></i>GECH Library</a></li>
+                <li class="nav-item"><a class="nav-link active" href="catalog.html"><i class="bi bi-book-half me-1"></i>Book Catalog</a></li>
+                <li class="nav-item"><a class="nav-link" href="reports.html"><i class="bi bi-file-earmark-bar-graph me-1"></i>Reports</a></li>
+                <li class="nav-item ms-lg-2">
+                    <button id="darkModeToggle" class="btn btn-sm btn-outline-light" type="button"><i class="bi bi-moon-stars-fill"></i></button>
+                </li>
+                <li class="nav-item ms-lg-2" id="navAuthArea">
+                    <a class="btn btn-gold btn-sm fw-semibold px-3" href="login.html"><i class="bi bi-box-arrow-in-right me-1"></i>Login Portal</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="vtu-subhero text-white py-4">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <span class="badge bg-gold text-dark mb-1">GECH Engineering Branches</span>
+                <h1 class="h2 fw-bold mb-1">Department-Wise &amp; Semester-Wise Book Catalog</h1>
+                <p class="mb-0 opacity-90 small">Browse AI &amp; ML, CSE, EEE, and ME textbooks organized across Semesters 1 to 8.</p>
+            </div>
+            <img src="images/gech-logo.svg" alt="GECH Logo" width="56" height="56">
+        </div>
+    </div>
+</section>
+
+<main class="container py-4">
+    <!-- Multi-Criteria Search Panel -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-vtu-blue text-white fw-bold">
+            <i class="bi bi-search text-gold me-2"></i>Search Books (By Book Name, Author, Department, Semester, or Book ID)
+        </div>
+        <div class="card-body">
+            <form id="catalogSearchForm" class="row g-3">
+                <div class="col-md-2">
+                    <label class="form-label small fw-semibold">Book ID</label>
+                    <input type="text" class="form-control" id="searchBookId" placeholder="e.g. CS-S5-001">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small fw-semibold">Book Name</label>
+                    <input type="text" class="form-control" id="searchBookName" placeholder="e.g. Computer Networks">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small fw-semibold">Author Name</label>
+                    <input type="text" class="form-control" id="searchAuthor" placeholder="e.g. Tanenbaum">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small fw-semibold">Department</label>
+                    <select class="form-select" id="searchDept">
+                        <option value="">All Branches</option>
+                        <option value="AIML">AI &amp; ML</option>
+                        <option value="CSE">CSE</option>
+                        <option value="EEE">EEE</option>
+                        <option value="ME">ME</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small fw-semibold">Semester</label>
+                    <select class="form-select" id="searchSemester">
+                        <option value="">All Semesters</option>
+                        <option value="1">Semester 1</option>
+                        <option value="2">Semester 2</option>
+                        <option value="3">Semester 3</option>
+                        <option value="4">Semester 4</option>
+                        <option value="5">Semester 5</option>
+                        <option value="6">Semester 6</option>
+                        <option value="7">Semester 7</option>
+                        <option value="8">Semester 8</option>
+                    </select>
+                </div>
+                <div class="col-12 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="searchAvailableOnly">
+                        <label class="form-check-label small fw-semibold" for="searchAvailableOnly">Show Available Books Only</label>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-outline-secondary btn-sm" id="resetFiltersBtn">Reset Filters</button>
+                        <button type="submit" class="btn btn-vtu btn-sm px-4"><i class="bi bi-funnel-fill me-1"></i>Search Catalog</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Department Branch Tabs -->
+    <ul class="nav nav-pills nav-fill gap-2 mb-4" id="deptTabs">
+        <li class="nav-item">
+            <button class="nav-link active fw-semibold" data-dept="AIML" type="button">
+                <i class="bi bi-cpu me-1"></i>Artificial Intelligence &amp; Machine Learning (AI &amp; ML)
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link fw-semibold" data-dept="CSE" type="button">
+                <i class="bi bi-laptop me-1"></i>Computer Science &amp; Engineering (CSE)
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link fw-semibold" data-dept="EEE" type="button">
+                <i class="bi bi-lightning-charge me-1"></i>Electrical &amp; Electronics (EEE)
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link fw-semibold" data-dept="ME" type="button">
+                <i class="bi bi-gear me-1"></i>Mechanical Engineering (ME)
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link fw-semibold" data-dept="" type="button">
+                <i class="bi bi-grid-3x3-gap me-1"></i>All Branches
+            </button>
+        </li>
+    </ul>
+
+    <!-- Semester Filter Pills -->
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-4" id="semPills">
+        <span class="small fw-bold text-muted me-1">Jump to Semester:</span>
+        <button class="btn btn-sm btn-vtu active" data-sem="">All (1–8)</button>
+        <button class="btn btn-sm btn-outline-primary" data-sem="1">Sem 1</button>
+        <button class="btn btn-sm btn-outline-primary" data-sem="2">Sem 2</button>
+        <button class="btn btn-sm btn-outline-primary" data-sem="3">Sem 3</button>
+        <button class="btn btn-sm btn-outline-primary" data-sem="4">Sem 4</button>
+        <button class="btn btn-sm btn-outline-primary" data-sem="5">Sem 5</button>
+        <button class="btn btn-sm btn-outline-primary" data-sem="6">Sem 6</button>
+        <button class="btn btn-sm btn-outline-primary" data-sem="7">Sem 7</button>
+        <button class="btn btn-sm btn-outline-primary" data-sem="8">Sem 8</button>
+    </div>
+
+    <!-- Semester-Wise Catalog Container -->
+    <div id="catalogContainer">
+        <div class="text-center py-5 text-muted">Loading semester-wise book catalog...</div>
+    </div>
+</main>
+
+<footer class="vtu-footer py-4 text-white mt-5">
+    <div class="container text-center small">
+        VTU Library Management System | Government Engineering College, Hassan (GECH)
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script>
+    let currentSession = { authenticated: false };
+
+    document.addEventListener("DOMContentLoaded", async () => {
+        currentSession = await loadSessionState();
+        const urlParams = new URLSearchParams(window.location.search);
+        const initialDept = (urlParams.get("dept") || "AIML").toUpperCase();
+        setActiveDeptTab(initialDept);
+        document.getElementById("searchDept").value = initialDept;
+        await fetchAndRenderCatalog();
+
+        document.getElementById("catalogSearchForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            setActiveDeptTab(document.getElementById("searchDept").value);
+            await fetchAndRenderCatalog();
+        });
+
+        document.getElementById("resetFiltersBtn").addEventListener("click", async () => {
+            document.getElementById("searchBookId").value = "";
+            document.getElementById("searchBookName").value = "";
+            document.getElementById("searchAuthor").value = "";
+            document.getElementById("searchDept").value = "";
+            document.getElementById("searchSemester").value = "";
+            document.getElementById("searchAvailableOnly").checked = false;
+            setActiveDeptTab("");
+            setActiveSemPill("");
+            await fetchAndRenderCatalog();
+        });
+
+        document.querySelectorAll("#deptTabs .nav-link").forEach(btn => {
+            btn.addEventListener("click", async () => {
+                const dept = btn.getAttribute("data-dept");
+                setActiveDeptTab(dept);
+                document.getElementById("searchDept").value = dept;
+                await fetchAndRenderCatalog();
+            });
+        });
+
+        document.querySelectorAll("#semPills button").forEach(btn => {
+            btn.addEventListener("click", async () => {
+                const sem = btn.getAttribute("data-sem");
+                setActiveSemPill(sem);
+                document.getElementById("searchSemester").value = sem;
+                await fetchAndRenderCatalog();
+            });
+        });
+    });
+
+    function setActiveDeptTab(deptCode) {
+        document.querySelectorAll("#deptTabs .nav-link").forEach(b => {
+            b.classList.toggle("active", b.getAttribute("data-dept") === deptCode);
+        });
+    }
+
+    function setActiveSemPill(sem) {
+        document.querySelectorAll("#semPills button").forEach(b => {
+            const match = b.getAttribute("data-sem") === sem;
+            b.classList.toggle("btn-vtu", match);
+            b.classList.toggle("btn-outline-primary", !match);
+        });
+    }
+
+    async function fetchAndRenderCatalog() {
+        const params = new URLSearchParams();
+        const bookId = document.getElementById("searchBookId").value.trim();
+        const bookName = document.getElementById("searchBookName").value.trim();
+        const author = document.getElementById("searchAuthor").value.trim();
+        const deptCode = document.getElementById("searchDept").value;
+        const sem = document.getElementById("searchSemester").value;
+        const avail = document.getElementById("searchAvailableOnly").checked;
+
+        if (bookId) params.set("bookId", bookId);
+        if (bookName) params.set("bookName", bookName);
+        if (author) params.set("authorName", author);
+        if (deptCode) params.set("deptCode", deptCode);
+        if (sem) params.set("semesterId", sem);
+        if (avail) params.set("availableOnly", "true");
+
+        const container = document.getElementById("catalogContainer");
+        try {
+            const books = await apiFetch("/api/books/search?" + params.toString());
+            if (!books.length) {
+                container.innerHTML = `<div class="alert alert-info text-center">No books matched your search criteria.</div>`;
+                return;
+            }
+
+            // Group by Semester 1..8
+            const bySem = {};
+            for (let s = 1; s <= 8; s++) bySem[s] = [];
+            books.forEach(b => {
+                if (!bySem[b.semesterId]) bySem[b.semesterId] = [];
+                bySem[b.semesterId].push(b);
+            });
+
+            let html = "";
+            for (let s = 1; s <= 8; s++) {
+                if (sem && Number(sem) !== s) continue;
+                const list = bySem[s];
+                if (!list || list.length === 0) continue;
+
+                html += `
+                <div class="card shadow-sm border-0 mb-4 fade-in-up">
+                    <div class="card-header bg-vtu-blue text-white d-flex justify-content-between align-items-center py-2 px-3">
+                        <span class="fw-bold"><i class="bi bi-journal-text text-gold me-2"></i>Semester ${s}</span>
+                        <span class="badge bg-gold text-dark">${list.length} Book(s)</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Book ID</th>
+                                    <th>Book Name</th>
+                                    <th>Author Name</th>
+                                    <th>Edition</th>
+                                    <th>Publication</th>
+                                    <th>Branch</th>
+                                    <th class="text-center">Available Copies</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${list.map(b => renderBookRow(b)).join("")}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>`;
+            }
+            container.innerHTML = html;
+        } catch (err) {
+            container.innerHTML = `<div class="alert alert-danger">Error loading catalog: ${escapeHtml(err.message)}</div>`;
+        }
+    }
+
+    function renderBookRow(b) {
+        const isAvailable = b.availableCopies > 0 && b.status === "Available";
+        const badge = isAvailable
+            ? `<span class="badge bg-success">Available</span>`
+            : `<span class="badge bg-danger">Issued</span>`;
+
+        let actionBtn = `<a href="login.html" class="btn btn-sm btn-outline-primary">Login to Request</a>`;
+        if (currentSession.authenticated) {
+            if (currentSession.role === "STUDENT") {
+                actionBtn = isAvailable
+                    ? `<button class="btn btn-sm btn-vtu" onclick="submitBookAction('${escapeHtml(b.bookId)}','ISSUE')">Issue Request</button>`
+                    : `<button class="btn btn-sm btn-secondary" disabled>Unavailable</button>`;
+            } else if (currentSession.role === "TEACHER") {
+                actionBtn = isAvailable
+                    ? `<button class="btn btn-sm btn-gold fw-semibold" onclick="submitBookAction('${escapeHtml(b.bookId)}','RESERVE')">Reserve Book</button>`
+                    : `<button class="btn btn-sm btn-secondary" disabled>Unavailable</button>`;
+            } else {
+                actionBtn = `<a href="librarian-dashboard.html" class="btn btn-sm btn-outline-secondary">Manage in Admin</a>`;
+            }
+        }
+
+        return `
+        <tr>
+            <td><code class="fw-bold">${escapeHtml(b.bookId)}</code></td>
+            <td class="fw-semibold">${escapeHtml(b.bookName)}</td>
+            <td>${escapeHtml(b.authorName)}</td>
+            <td>${escapeHtml(b.edition)}</td>
+            <td>${escapeHtml(b.publication)}</td>
+            <td><span class="badge bg-primary-subtle text-primary-emphasis">${escapeHtml(b.deptCode)}</span></td>
+            <td class="text-center fw-bold">${b.availableCopies} / ${b.totalCopies}</td>
+            <td>${badge}</td>
+            <td>${actionBtn}</td>
+        </tr>`;
+    }
+
+    async function submitBookAction(bookId, requestType) {
+        try {
+            const res = await apiFetch("/api/issues/request", {
+                method: "POST",
+                body: JSON.stringify({ bookId, requestType, remarks: "Requested from Book Catalog" })
+            });
+            showToast(res.message, "success");
+            await fetchAndRenderCatalog();
+        } catch (err) {
+            showToast(err.message, "danger");
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Compiled Java & Maven build output
+target/
+
+# IDE & OS temporary files
+.vscode/
+.idea/
+*.iml
+*.log
+.DS_Store
+Thumbs.db

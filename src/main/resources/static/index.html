@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visvesvaraya Technological University (VTU) | GECH Library Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<!-- Top University Strip -->
+<div class="vtu-top-strip py-2">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2 small">
+        <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-gold text-dark fw-semibold">VTU Belagavi</span>
+            <span>Visvesvaraya Technological University — Digital Academic &amp; Library Network</span>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+            <span><i class="bi bi-geo-alt-fill text-gold me-1"></i>Selected College: <strong>GECH, Hassan</strong></span>
+            <span id="dbStatusBadge" class="badge bg-secondary">Checking DB...</span>
+        </div>
+    </div>
+</div>
+
+<!-- Main Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark vtu-navbar sticky-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+            <img src="images/vtu-logo.svg" alt="VTU Logo" width="42" height="42">
+            <div>
+                <div class="fw-bold lh-1">VTU Library Portal</div>
+                <small class="text-gold opacity-90" style="font-size: 0.72rem;">Government Engineering College, Hassan</small>
+            </div>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                <li class="nav-item"><a class="nav-link active" href="index.html"><i class="bi bi-house-door me-1"></i>Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="library.html"><i class="bi bi-building-columns me-1"></i>GECH Library</a></li>
+                <li class="nav-item"><a class="nav-link" href="catalog.html"><i class="bi bi-book-half me-1"></i>Book Catalog</a></li>
+                <li class="nav-item"><a class="nav-link" href="reports.html"><i class="bi bi-file-earmark-bar-graph me-1"></i>Reports</a></li>
+                <li class="nav-item ms-lg-2">
+                    <button id="darkModeToggle" class="btn btn-sm btn-outline-light" type="button" title="Toggle Dark Mode">
+                        <i class="bi bi-moon-stars-fill"></i>
+                    </button>
+                </li>
+                <li class="nav-item ms-lg-2" id="navAuthArea">
+                    <a class="btn btn-gold btn-sm fw-semibold px-3" href="login.html"><i class="bi bi-box-arrow-in-right me-1"></i>Login Portal</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Banner -->
+<header class="vtu-hero position-relative text-white overflow-hidden">
+    <img src="images/library-hero.jpg" alt="University Central Library" class="hero-bg-img">
+    <div class="hero-overlay"></div>
+    <div class="container position-relative py-5">
+        <div class="row align-items-center py-4 g-4">
+            <div class="col-lg-8 fade-in-up">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-white bg-opacity-10 border border-warning border-opacity-50 mb-3">
+                    <i class="bi bi-mortarboard-fill text-gold"></i>
+                    <span class="small fw-semibold text-gold">Affiliated to Visvesvaraya Technological University, Belagavi</span>
+                </div>
+                <h1 class="display-5 fw-bold mb-3">Visvesvaraya Technological University (VTU)</h1>
+                <p class="lead opacity-90 mb-4">
+                    Centralized Academic Library Portal showcasing VTU-affiliated institutions, featuring the dedicated digital
+                    library ecosystem for <strong>Government Engineering College, Hassan (GECH)</strong>.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="library.html" class="btn btn-gold btn-lg fw-semibold px-4 shadow">
+                        <i class="bi bi-bank2 me-2"></i>Open GECH Library Portal
+                    </a>
+                    <a href="catalog.html" class="btn btn-outline-light btn-lg px-4">
+                        <i class="bi bi-search me-2"></i>Browse Books by Dept &amp; Sem
+                    </a>
+                    <a href="login.html" class="btn btn-outline-warning btn-lg px-4">
+                        <i class="bi bi-person-lock me-2"></i>Student / Teacher / Admin Login
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-4 fade-in-up">
+                <div class="card vtu-glass-card text-white border-warning border-opacity-50 shadow-lg">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <img src="images/gech-logo.svg" alt="GECH Logo" width="54" height="54">
+                            <div>
+                                <span class="badge bg-gold text-dark mb-1">Selected Campus</span>
+                                <h5 class="mb-0 fw-bold">GEC Hassan (GECH)</h5>
+                                <small class="opacity-75">Dairy Circle, Hassan - 573201</small>
+                            </div>
+                        </div>
+                        <hr class="border-light opacity-25">
+                        <div class="row text-center g-2">
+                            <div class="col-6">
+                                <div class="p-2 rounded bg-white bg-opacity-10">
+                                    <div class="h4 fw-bold text-gold mb-0" id="homeTotalBooks">--</div>
+                                    <small class="opacity-75">Total Copies</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-2 rounded bg-white bg-opacity-10">
+                                    <div class="h4 fw-bold text-gold mb-0" id="homeTotalDepts">4</div>
+                                    <small class="opacity-75">Branches</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-2 rounded bg-white bg-opacity-10">
+                                    <div class="h4 fw-bold text-gold mb-0" id="homeStudents">--</div>
+                                    <small class="opacity-75">Students</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-2 rounded bg-white bg-opacity-10">
+                                    <div class="h4 fw-bold text-gold mb-0" id="homeIssued">--</div>
+                                    <small class="opacity-75">Active Issues</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- About VTU Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="text-uppercase fw-bold text-vtu-gold small letter-spacing-1">About the University</span>
+                <h2 class="fw-bold text-vtu-blue mt-1 mb-3">Visvesvaraya Technological University (VTU), Belagavi</h2>
+                <p class="text-muted">
+                    Established on 1st April 1998 by the Government of Karnataka and named after Bharat Ratna Sir M. Visvesvaraya,
+                    VTU is one of India's largest technological universities with more than 200 affiliated engineering colleges across Karnataka.
+                    VTU sets standardized curricula across 8 semesters, fosters research, and powers the VTU e-Learning &amp; Consortium Library Network.
+                </p>
+                <div class="row g-3 mt-2">
+                    <div class="col-sm-4">
+                        <div class="p-3 rounded-3 border bg-card-soft text-center h-100">
+                            <i class="bi bi-award-fill fs-2 text-vtu-gold"></i>
+                            <div class="fw-bold mt-2">Est. 1998</div>
+                            <small class="text-muted">Jnana Sangama, Belagavi</small>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="p-3 rounded-3 border bg-card-soft text-center h-100">
+                            <i class="bi bi-buildings-fill fs-2 text-vtu-blue"></i>
+                            <div class="fw-bold mt-2">200+ Colleges</div>
+                            <small class="text-muted">Statewide Engineering Network</small>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="p-3 rounded-3 border bg-card-soft text-center h-100">
+                            <i class="bi bi-journal-bookmark-fill fs-2 text-vtu-gold"></i>
+                            <div class="fw-bold mt-2">8 Semesters</div>
+                            <small class="text-muted">Outcome-Based Curriculum</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="card border-0 shadow-sm overflow-hidden rounded-4">
+                    <img src="images/gech-campus.jpg" alt="Government Engineering College Hassan Campus" class="img-fluid" style="height: 280px; object-fit: cover;">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="fw-bold mb-1">Government Engineering College, Hassan</h5>
+                            <span class="badge bg-gold text-dark">VTU Code: 4GH</span>
+                        </div>
+                        <p class="text-muted small mb-0">
+                            A premier Government Engineering Institution established by the Government of Karnataka,
+                            offering quality technical education and a modern Central Library under VTU norms.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- VTU Affiliated Colleges Section -->
+<section class="py-5 bg-section-alt" id="affiliated-colleges">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="text-uppercase fw-bold text-vtu-gold small">University Network</span>
+            <h2 class="fw-bold text-vtu-blue mt-1">VTU Affiliated Colleges</h2>
+            <p class="text-muted mx-auto" style="max-width: 680px;">
+                Explore prominent VTU-affiliated engineering colleges across Karnataka. <strong>Government Engineering College, Hassan (GECH)</strong>
+                is currently selected for full Central Library Management integration.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Selected College: GECH -->
+            <div class="col-lg-6">
+                <div class="card selected-college-card h-100 shadow">
+                    <div class="card-header bg-vtu-blue text-white d-flex justify-content-between align-items-center py-3">
+                        <div class="d-flex align-items-center gap-2">
+                            <img src="images/gech-logo.svg" alt="GECH" width="36" height="36">
+                            <div>
+                                <div class="fw-bold">Government Engineering College, Hassan (GECH)</div>
+                                <small class="text-gold">Institution Code: 4GH | Hassan, Karnataka</small>
+                            </div>
+                        </div>
+                        <span class="badge bg-gold text-dark px-3 py-2 fw-bold">
+                            <i class="bi bi-check-circle-fill me-1"></i>SELECTED COLLEGE
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-3">
+                            <strong>Government Engineering College, Hassan</strong> is the active host institution for this VTU Library Management System.
+                            Students, Faculty, and Librarians can search textbooks across AI &amp; ML, CSE, EEE, and ME (Semesters 1–8),
+                            request/reserve books, track due dates, and generate academic reports.
+                        </p>
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            <span class="badge bg-primary-subtle text-primary-emphasis">AI &amp; ML</span>
+                            <span class="badge bg-primary-subtle text-primary-emphasis">CSE</span>
+                            <span class="badge bg-primary-subtle text-primary-emphasis">EEE</span>
+                            <span class="badge bg-primary-subtle text-primary-emphasis">ME</span>
+                            <span class="badge bg-warning-subtle text-warning-emphasis">Central Digital Library</span>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="library.html" class="btn btn-vtu fw-semibold">
+                                <i class="bi bi-building-columns me-1"></i>Enter GECH Library Portal
+                            </a>
+                            <a href="catalog.html" class="btn btn-outline-primary fw-semibold">
+                                <i class="bi bi-book me-1"></i>View Department Books
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other Affiliated Colleges for University Context -->
+            <div class="col-lg-6">
+                <div class="row g-3 h-100">
+                    <div class="col-md-6">
+                        <div class="card college-card h-100 shadow-sm">
+                            <div class="card-body">
+                                <span class="badge bg-secondary-subtle text-secondary-emphasis mb-2">Code: 4MC</span>
+                                <h6 class="fw-bold mb-1">Malnad College of Engineering, Hassan</h6>
+                                <p class="small text-muted mb-2">Autonomous VTU-affiliated institution in Hassan district.</p>
+                                <span class="small text-muted"><i class="bi bi-geo-alt me-1"></i>Hassan, Karnataka</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card college-card h-100 shadow-sm">
+                            <div class="card-body">
+                                <span class="badge bg-secondary-subtle text-secondary-emphasis mb-2">Code: 1GG</span>
+                                <h6 class="fw-bold mb-1">Government Engineering College, Ramanagara</h6>
+                                <p class="small text-muted mb-2">Government engineering institute affiliated to VTU Belagavi.</p>
+                                <span class="small text-muted"><i class="bi bi-geo-alt me-1"></i>Ramanagara, Karnataka</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card college-card h-100 shadow-sm">
+                            <div class="card-body">
+                                <span class="badge bg-secondary-subtle text-secondary-emphasis mb-2">Code: 4GM</span>
+                                <h6 class="fw-bold mb-1">Government Engineering College, Mandya</h6>
+                                <p class="small text-muted mb-2">State government engineering college offering VTU B.E. programs.</p>
+                                <span class="small text-muted"><i class="bi bi-geo-alt me-1"></i>K.R. Pet, Mandya</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card college-card h-100 shadow-sm">
+                            <div class="card-body">
+                                <span class="badge bg-secondary-subtle text-secondary-emphasis mb-2">Code: 1RV / 1BM</span>
+                                <h6 class="fw-bold mb-1">VTU Regional Academic &amp; Research Centres</h6>
+                                <p class="small text-muted mb-2">Belagavi, Bengaluru, Mysuru, and Kalaburagi regional hubs.</p>
+                                <span class="small text-muted"><i class="bi bi-geo-alt me-1"></i>Karnataka State</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Engineering Departments at GECH -->
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+            <div>
+                <span class="text-uppercase fw-bold text-vtu-gold small">GECH Academic Branches</span>
+                <h2 class="fw-bold text-vtu-blue mb-0">Department-Wise Library Sections</h2>
+            </div>
+            <a href="catalog.html" class="btn btn-outline-primary btn-sm">Explore All 8 Semesters <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <a href="catalog.html?dept=AIML" class="text-decoration-none">
+                    <div class="card dept-card h-100 shadow-sm">
+                        <div class="card-body">
+                            <div class="dept-icon mb-3"><i class="bi bi-cpu-fill"></i></div>
+                            <h5 class="fw-bold text-vtu-blue">AI &amp; ML</h5>
+                            <p class="small text-muted mb-2">Artificial Intelligence and Machine Learning</p>
+                            <span class="badge bg-gold text-dark">Semesters 1 – 8</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <a href="catalog.html?dept=CSE" class="text-decoration-none">
+                    <div class="card dept-card h-100 shadow-sm">
+                        <div class="card-body">
+                            <div class="dept-icon mb-3"><i class="bi bi-laptop-fill"></i></div>
+                            <h5 class="fw-bold text-vtu-blue">CSE</h5>
+                            <p class="small text-muted mb-2">Computer Science and Engineering</p>
+                            <span class="badge bg-gold text-dark">Semesters 1 – 8</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <a href="catalog.html?dept=EEE" class="text-decoration-none">
+                    <div class="card dept-card h-100 shadow-sm">
+                        <div class="card-body">
+                            <div class="dept-icon mb-3"><i class="bi bi-lightning-charge-fill"></i></div>
+                            <h5 class="fw-bold text-vtu-blue">EEE</h5>
+                            <p class="small text-muted mb-2">Electrical and Electronics Engineering</p>
+                            <span class="badge bg-gold text-dark">Semesters 1 – 8</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <a href="catalog.html?dept=ME" class="text-decoration-none">
+                    <div class="card dept-card h-100 shadow-sm">
+                        <div class="card-body">
+                            <div class="dept-icon mb-3"><i class="bi bi-gear-wide-connected"></i></div>
+                            <h5 class="fw-bold text-vtu-blue">ME</h5>
+                            <p class="small text-muted mb-2">Mechanical Engineering</p>
+                            <span class="badge bg-gold text-dark">Semesters 1 – 8</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="vtu-footer py-4 text-white">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div class="d-flex align-items-center gap-2">
+            <img src="images/gech-logo.svg" alt="GECH Logo" width="34" height="34">
+            <div>
+                <div class="fw-semibold">VTU Library Management System — Government Engineering College, Hassan</div>
+                <small class="opacity-75">Affiliated to Visvesvaraya Technological University (VTU), Belagavi</small>
+            </div>
+        </div>
+        <div class="small opacity-75">
+            Academic Year 2026–27 | Department of Computer Science &amp; Engineering
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", async () => {
+        try {
+            const stats = await apiFetch("/api/dashboard/stats");
+            document.getElementById("homeTotalBooks").textContent = stats.totalBooks ?? 0;
+            document.getElementById("homeTotalDepts").textContent = stats.departmentCount ?? 4;
+            document.getElementById("homeStudents").textContent = stats.studentCount ?? 0;
+            document.getElementById("homeIssued").textContent = stats.issuedBooks ?? 0;
+        } catch (e) {
+            console.warn("Stats unavailable until database is running:", e.message);
+        }
+    });
+</script>
+</body>
+</html>

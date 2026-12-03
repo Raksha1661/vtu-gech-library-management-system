@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard | VTU GECH Library</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<div class="dashboard-wrapper">
+    <aside class="dashboard-sidebar" id="sidebar">
+        <div class="sidebar-header d-flex align-items-center gap-2 p-3 border-bottom border-white border-opacity-10">
+            <img src="images/gech-logo.svg" alt="GECH" width="38" height="38">
+            <div>
+                <div class="fw-bold text-white lh-1">Faculty Portal</div>
+                <small class="text-gold">GECH Library</small>
+            </div>
+        </div>
+        <div class="p-3">
+            <ul class="nav flex-column gap-1" id="teacherSidebarNav">
+                <li class="nav-item"><a class="nav-link active" href="#" data-section="secDeptBooks"><i class="bi bi-search me-2"></i>Dept Books &amp; Reserve</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" data-section="secMyReservations"><i class="bi bi-bookmark-check me-2"></i>My Reservations &amp; Issues</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" data-section="secManageRequests"><i class="bi bi-list-check me-2"></i>Manage Student Requests</a></li>
+                <li class="nav-item"><a class="nav-link" href="reports.html"><i class="bi bi-file-earmark-bar-graph me-2"></i>Reports</a></li>
+                <li class="nav-item"><a class="nav-link" href="profile.html"><i class="bi bi-person-circle me-2"></i>Teacher Profile</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house-door me-2"></i>VTU Home</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <div class="dashboard-main">
+        <header class="dashboard-topbar d-flex justify-content-between align-items-center px-4 py-3 border-bottom">
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-sm btn-outline-primary d-lg-none" id="sidebarToggle"><i class="bi bi-list"></i></button>
+                <div>
+                    <h1 class="h5 fw-bold mb-0 text-vtu-blue">Welcome, <span id="teacherName">Faculty</span></h1>
+                    <small class="text-muted" id="teacherMeta">Loading faculty details...</small>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <button id="darkModeToggle" class="btn btn-sm btn-outline-secondary" type="button"><i class="bi bi-moon-stars-fill"></i></button>
+                <a href="profile.html" class="btn btn-sm btn-outline-primary"><i class="bi bi-person"></i></a>
+                <button onclick="logoutUser()" class="btn btn-sm btn-danger"><i class="bi bi-box-arrow-right me-1"></i>Logout</button>
+            </div>
+        </header>
+
+        <div class="p-4">
+            <div id="teacherDueAlerts" class="mb-3"></div>
+
+            <!-- Section 1: Department-Wise Books & Search / Reserve -->
+            <section id="secDeptBooks" class="teacher-sec">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-vtu-blue text-white fw-bold">
+                        <i class="bi bi-book text-gold me-2"></i>Department-Wise Books &amp; Faculty Reservation
+                    </div>
+                    <div class="card-body">
+                        <form id="teaSearchForm" class="row g-2 mb-3">
+                            <div class="col-md-4"><input type="text" id="teaQ" class="form-control form-control-sm" placeholder="Search by Book Name, Author, or Book ID"></div>
+                            <div class="col-md-3">
+                                <select id="teaDept" class="form-select form-select-sm">
+                                    <option value="">All Departments</option>
+                                    <option value="1">AI &amp; ML</option>
+                                    <option value="2">CSE</option>
+                                    <option value="3">EEE</option>
+                                    <option value="4">ME</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <select id="teaSem" class="form-select form-select-sm">
+                                    <option value="">All Semesters (1–8)</option>
+                                    <option value="1">Semester 1</option><option value="2">Semester 2</option>
+                                    <option value="3">Semester 3</option><option value="4">Semester 4</option>
+                                    <option value="5">Semester 5</option><option value="6">Semester 6</option>
+                                    <option value="7">Semester 7</option><option value="8">Semester 8</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2 d-grid">
+                                <button type="submit" class="btn btn-sm btn-vtu">Search</button>
+                            </div>
+                        </form>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead>
+                                <tr>
+                                    <th>Book ID</th><th>Book Name</th><th>Author</th><th>Branch</th><th>Semester</th><th>Available</th><th>Status</th><th>Action</th>
+                                </tr>
+                                </thead>
+                                <tbody id="teaBooksBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: My Reservations & Issued Books -->
+            <section id="secMyReservations" class="teacher-sec d-none">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-vtu-blue text-white fw-bold">
+                        <i class="bi bi-bookmark-star text-gold me-2"></i>My Book Reservations &amp; Issued History
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                            <tr>
+                                <th>ID</th><th>Book ID</th><th>Book Name</th><th>Type</th><th>Request Date</th><th>Due Date</th><th>Status</th><th>Action</th>
+                            </tr>
+                            </thead>
+                            <tbody id="teaMyIssuesBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Manage Department Student Requests -->
+            <section id="secManageRequests" class="teacher-sec d-none">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-vtu-blue text-white fw-bold d-flex justify-content-between align-items-center">
+                        <span><i class="bi bi-check2-square text-gold me-2"></i>Manage Department Book Issue Requests</span>
+                        <button class="btn btn-sm btn-gold fw-semibold" onclick="loadDeptRequests()">Refresh</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                            <tr>
+                                <th>Issue ID</th><th>Borrower</th><th>Book</th><th>Branch / Sem</th><th>Request Date</th><th>Status</th><th>Actions</th>
+                            </tr>
+                            </thead>
+                            <tbody id="teaDeptRequestsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script>
+    let teacherDeptId = null;
+
+    document.addEventListener("DOMContentLoaded", async () => {
+        initSidebarToggle();
+        const session = await requireRole("TEACHER");
+        if (!session) return;
+
+        const data = await apiFetch("/api/auth/profile");
+        const p = data.profile;
+        teacherDeptId = p.deptId;
+        document.getElementById("teacherName").textContent = p.fullName;
+        document.getElementById("teacherMeta").textContent = `${p.teacherId} | ${p.designation} | ${p.deptName}`;
+        document.getElementById("teaDept").value = String(teacherDeptId);
+
+        await Promise.all([searchTeacherBooks(), loadMyReservations(), loadDeptRequests(), loadTeacherAlerts()]);
+
+        document.querySelectorAll("#teacherSidebarNav a[data-section]").forEach(link => {
+            link.addEventListener("click", (e) => {
+                e.preventDefault();
+                document.querySelectorAll("#teacherSidebarNav a").forEach(a => a.classList.remove("active"));
+                link.classList.add("active");
+                document.querySelectorAll(".teacher-sec").forEach(sec => sec.classList.add("d-none"));
+                document.getElementById(link.dataset.section).classList.remove("d-none");
+            });
+        });
+
+        document.getElementById("teaSearchForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            await searchTeacherBooks();
+        });
+    });
+
+    async function searchTeacherBooks() {
+        const params = new URLSearchParams();
+        const q = document.getElementById("teaQ").value.trim();
+        const deptId = document.getElementById("teaDept").value;
+        const semId = document.getElementById("teaSem").value;
+        if (q) params.set("q", q);
+        if (deptId) params.set("deptId", deptId);
+        if (semId) params.set("semesterId", semId);
+
+        const books = await apiFetch("/api/books/search?" + params.toString());
+        document.getElementById("teaBooksBody").innerHTML = books.length ? books.map(b => `
+            <tr>
+                <td><code>${escapeHtml(b.bookId)}</code></td>
+                <td class="fw-semibold">${escapeHtml(b.bookName)}</td>
+                <td>${escapeHtml(b.authorName)}</td>
+                <td><span class="badge bg-primary-subtle text-primary-emphasis">${escapeHtml(b.deptCode)}</span></td>
+                <td>${escapeHtml(b.semesterName)}</td>
+                <td class="fw-bold">${b.availableCopies} / ${b.totalCopies}</td>
+                <td>${b.availableCopies > 0 ? '<span class="badge bg-success">Available</span>' : '<span class="badge bg-danger">Issued</span>'}</td>
+                <td>${b.availableCopies > 0
+                    ? `<button class="btn btn-sm btn-gold fw-semibold" onclick="reserveBook('${escapeHtml(b.bookId)}')">Reserve Book</button>`
+                    : `<button class="btn btn-sm btn-secondary" disabled>Unavailable</button>`}</td>
+            </tr>`).join("") : `<tr><td colspan="8" class="text-center py-3 text-muted">No books found.</td></tr>`;
+    }
+
+    async function reserveBook(bookId) {
+        try {
+            const res = await apiFetch("/api/issues/request", {
+                method: "POST",
+                body: JSON.stringify({ bookId, requestType: "RESERVE", remarks: "Faculty reservation" })
+            });
+            showToast(res.message, "success");
+            await loadMyReservations();
+        } catch (err) {
+            showToast(err.message, "danger");
+        }
+    }
+
+    async function loadMyReservations() {
+        const list = await apiFetch("/api/issues/my");
+        document.getElementById("teaMyIssuesBody").innerHTML = list.length ? list.map(i => `
+            <tr>
+                <td>#${i.issueId}</td>
+                <td><code>${escapeHtml(i.bookId)}</code></td>
+                <td class="fw-semibold">${escapeHtml(i.bookName)}</td>
+                <td><span class="badge bg-info-subtle text-info-emphasis">${escapeHtml(i.requestType)}</span></td>
+                <td>${escapeHtml(i.requestDate || "-")}</td>
+                <td>${escapeHtml(i.dueDate || "-")}</td>
+                <td>${statusBadge(i.status)}</td>
+                <td>${i.status === "ISSUED"
+                    ? `<button class="btn btn-sm btn-success" onclick="returnTeacherBook(${i.issueId})">Return</button>`
+                    : "-"}</td>
+            </tr>`).join("") : `<tr><td colspan="8" class="text-center py-3 text-muted">No reservations yet.</td></tr>`;
+    }
+
+    async function returnTeacherBook(issueId) {
+        try {
+            const res = await apiFetch(`/api/issues/${issueId}/return`, { method: "POST", body: JSON.stringify({}) });
+            showToast(res.message, "success");
+            await Promise.all([loadMyReservations(), searchTeacherBooks()]);
+        } catch (err) {
+            showToast(err.message, "danger");
+        }
+    }
+
+    async function loadDeptRequests() {
+        const list = await apiFetch(`/api/issues/all?status=ALL&deptId=${teacherDeptId || ""}`);
+        document.getElementById("teaDeptRequestsBody").innerHTML = list.length ? list.map(i => `
+            <tr>
+                <td>#${i.issueId}</td>
+                <td><strong>${escapeHtml(i.borrowerName)}</strong><br><small class="text-muted">${escapeHtml(i.borrowerId)} (${escapeHtml(i.userType)})</small></td>
+                <td><code>${escapeHtml(i.bookId)}</code> — ${escapeHtml(i.bookName)}</td>
+                <td>${escapeHtml(i.deptCode)} / ${escapeHtml(i.semesterName)}</td>
+                <td>${escapeHtml(i.requestDate || "-")}</td>
+                <td>${statusBadge(i.status)}</td>
+                <td>${(i.status === "PENDING" || i.status === "RESERVED")
+                    ? `<div class="btn-group btn-group-sm">
+                         <button class="btn btn-success" onclick="handleReq(${i.issueId},'approve')">Approve</button>
+                         <button class="btn btn-outline-danger" onclick="handleReq(${i.issueId},'reject')">Reject</button>
+                       </div>`
+                    : "-"}</td>
+            </tr>`).join("") : `<tr><td colspan="7" class="text-center py-3 text-muted">No requests in your department.</td></tr>`;
+    }
+
+    async function handleReq(issueId, action) {
+        try {
+            const res = await apiFetch(`/api/issues/${issueId}/${action}`, { method: "POST", body: JSON.stringify({}) });
+            showToast(res.message, "success");
+            await Promise.all([loadDeptRequests(), searchTeacherBooks()]);
+        } catch (err) {
+            showToast(err.message, "danger");
+        }
+    }
+
+    async function loadTeacherAlerts() {
+        const notes = await apiFetch("/api/issues/notifications");
+        document.getElementById("teacherDueAlerts").innerHTML = notes.map(n => `
+            <div class="alert alert-${n.severity === 'danger' ? 'danger' : 'warning'} py-2 mb-2">
+                <i class="bi bi-bell-fill me-2"></i>${escapeHtml(n.message)}
+            </div>`).join("");
+    }
+</script>
+</body>
+</html>

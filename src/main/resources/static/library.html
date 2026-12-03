@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GECH Central Library Portal | VTU Library Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark vtu-navbar sticky-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+            <img src="images/gech-logo.svg" alt="GECH Logo" width="40" height="40">
+            <div>
+                <div class="fw-bold lh-1">GECH Central Library</div>
+                <small class="text-gold" style="font-size: 0.72rem;">Affiliated to VTU, Belagavi</small>
+            </div>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house-door me-1"></i>Home</a></li>
+                <li class="nav-item"><a class="nav-link active" href="library.html"><i class="bi bi-building-columns me-1"></i>GECH Library</a></li>
+                <li class="nav-item"><a class="nav-link" href="catalog.html"><i class="bi bi-book-half me-1"></i>Book Catalog</a></li>
+                <li class="nav-item"><a class="nav-link" href="reports.html"><i class="bi bi-file-earmark-bar-graph me-1"></i>Reports</a></li>
+                <li class="nav-item ms-lg-2">
+                    <button id="darkModeToggle" class="btn btn-sm btn-outline-light" type="button"><i class="bi bi-moon-stars-fill"></i></button>
+                </li>
+                <li class="nav-item ms-lg-2" id="navAuthArea">
+                    <a class="btn btn-gold btn-sm fw-semibold px-3" href="login.html"><i class="bi bi-box-arrow-in-right me-1"></i>Login Portal</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- College Library Banner -->
+<section class="vtu-subhero text-white py-5">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <img src="images/gech-logo.svg" alt="GECH Logo" width="64" height="64">
+                    <img src="images/vtu-logo.svg" alt="VTU Logo" width="56" height="56">
+                </div>
+                <span class="badge bg-gold text-dark mb-2">Government Engineering College, Hassan (4GH)</span>
+                <h1 class="fw-bold mb-2">GECH Central Library &amp; Information Centre</h1>
+                <p class="opacity-90 mb-3">
+                    Serving students and faculty across AI &amp; ML, Computer Science, Electrical &amp; Electronics, and Mechanical Engineering
+                    with VTU-prescribed textbooks, reference handbooks, e-journals, and automated OPAC services.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="catalog.html" class="btn btn-gold fw-semibold"><i class="bi bi-search me-1"></i>Search Book Catalog</a>
+                    <a href="login.html" class="btn btn-outline-light"><i class="bi bi-person-badge me-1"></i>Member Login</a>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <img src="images/gech-campus.jpg" alt="GECH Campus" class="img-fluid rounded-4 shadow border border-warning border-opacity-50">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Dashboard Cards -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-4">
+            <span class="text-uppercase fw-bold text-vtu-gold small">Live Library Metrics</span>
+            <h2 class="fw-bold text-vtu-blue">GECH Library Statistics</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-sm-6 col-lg-3">
+                <div class="card kpi-card kpi-blue h-100 shadow-sm">
+                    <div class="card-body d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-muted small fw-semibold">Total Books (Copies)</div>
+                            <div class="display-6 fw-bold text-vtu-blue" id="statTotalBooks">0</div>
+                            <small class="text-muted"><span id="statTitles">0</span> unique VTU titles</small>
+                        </div>
+                        <div class="kpi-icon"><i class="bi bi-bookshelf"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="card kpi-card kpi-gold h-100 shadow-sm">
+                    <div class="card-body d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-muted small fw-semibold">Registered Students</div>
+                            <div class="display-6 fw-bold text-vtu-blue" id="statStudents">0</div>
+                            <small class="text-muted"><span id="statTeachers">0</span> faculty members</small>
+                        </div>
+                        <div class="kpi-icon"><i class="bi bi-people-fill"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="card kpi-card kpi-green h-100 shadow-sm">
+                    <div class="card-body d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-muted small fw-semibold">Departments</div>
+                            <div class="display-6 fw-bold text-vtu-blue" id="statDepartments">4</div>
+                            <small class="text-muted">AI&amp;ML, CSE, EEE, ME</small>
+                        </div>
+                        <div class="kpi-icon"><i class="bi bi-diagram-3-fill"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="card kpi-card kpi-red h-100 shadow-sm">
+                    <div class="card-body d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-muted small fw-semibold">Issued Books</div>
+                            <div class="display-6 fw-bold text-vtu-blue" id="statIssued">0</div>
+                            <small class="text-muted"><span id="statAvailable">0</span> copies available</small>
+                        </div>
+                        <div class="kpi-icon"><i class="bi bi-journal-arrow-up"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Library Information & Available Resources -->
+<section class="py-5 bg-section-alt">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-header bg-vtu-blue text-white fw-bold py-3">
+                        <i class="bi bi-info-circle-fill text-gold me-2"></i>Library Information &amp; Lending Policy
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span><i class="bi bi-clock me-2 text-vtu-blue"></i>Working Hours</span>
+                                <strong>Mon – Sat: 8:30 AM – 6:30 PM</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span><i class="bi bi-person-check me-2 text-vtu-blue"></i>Student Loan Period</span>
+                                <strong>14 Days per Issue</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span><i class="bi bi-person-workspace me-2 text-vtu-blue"></i>Faculty Loan Period</span>
+                                <strong>30 Days + Priority Reservation</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span><i class="bi bi-cash-coin me-2 text-vtu-blue"></i>Overdue Late Fine</span>
+                                <strong>₹5.00 per day after due date</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span><i class="bi bi-geo-alt me-2 text-vtu-blue"></i>Location</span>
+                                <strong>Central Academic Block, GECH Hassan</strong>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-header bg-vtu-blue text-white fw-bold py-3">
+                        <i class="bi bi-collection-fill text-gold me-2"></i>Available Library Resources
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <div class="p-3 border rounded-3 h-100">
+                                    <h6 class="fw-bold text-vtu-blue"><i class="bi bi-book text-vtu-gold me-1"></i>VTU Textbooks</h6>
+                                    <p class="small text-muted mb-0">Complete syllabus coverage across Semesters 1 to 8 for all 4 branches.</p>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="p-3 border rounded-3 h-100">
+                                    <h6 class="fw-bold text-vtu-blue"><i class="bi bi-globe2 text-vtu-gold me-1"></i>VTU e-Consortium</h6>
+                                    <p class="small text-muted mb-0">Access to IEEE, Springer, Elsevier, and NPTEL digital materials.</p>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="p-3 border rounded-3 h-100">
+                                    <h6 class="fw-bold text-vtu-blue"><i class="bi bi-laptop text-vtu-gold me-1"></i>Digital OPAC Terminal</h6>
+                                    <p class="small text-muted mb-0">Instant search by Book ID, Author, Title, Branch, and Semester.</p>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="p-3 border rounded-3 h-100">
+                                    <h6 class="fw-bold text-vtu-blue"><i class="bi bi-bell-fill text-vtu-gold me-1"></i>Due Date Alerts</h6>
+                                    <p class="small text-muted mb-0">Automated reminders for upcoming return deadlines and overdue fines.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Department Breakdown Table -->
+        <div class="card mt-4 shadow-sm border-0">
+            <div class="card-header bg-vtu-blue text-white fw-bold py-3 d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-bar-chart-steps text-gold me-2"></i>Department-Wise Resource Summary</span>
+                <a href="catalog.html" class="btn btn-gold btn-sm fw-semibold">Open Full Catalog</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Engineering Department</th>
+                        <th>HOD</th>
+                        <th>Titles</th>
+                        <th>Total Copies</th>
+                        <th>Available Copies</th>
+                        <th>Students</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody id="deptSummaryBody">
+                    <tr><td colspan="8" class="text-center py-4 text-muted">Loading department summary...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="vtu-footer py-4 text-white">
+    <div class="container text-center small">
+        Government Engineering College, Hassan (GECH) — Central Library | Affiliated to Visvesvaraya Technological University (VTU), Belagavi
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", async () => {
+        try {
+            const [stats, depts] = await Promise.all([
+                apiFetch("/api/dashboard/stats"),
+                apiFetch("/api/dashboard/departments")
+            ]);
+            document.getElementById("statTotalBooks").textContent = stats.totalBooks ?? 0;
+            document.getElementById("statTitles").textContent = stats.totalTitles ?? 0;
+            document.getElementById("statStudents").textContent = stats.studentCount ?? 0;
+            document.getElementById("statTeachers").textContent = stats.teacherCount ?? 0;
+            document.getElementById("statDepartments").textContent = stats.departmentCount ?? 4;
+            document.getElementById("statIssued").textContent = stats.issuedBooks ?? 0;
+            document.getElementById("statAvailable").textContent = stats.availableBooks ?? 0;
+
+            const tbody = document.getElementById("deptSummaryBody");
+            tbody.innerHTML = depts.map(d => `
+                <tr>
+                    <td><span class="badge bg-vtu-blue">${escapeHtml(d.deptCode)}</span></td>
+                    <td class="fw-semibold">${escapeHtml(d.deptName)}</td>
+                    <td>${escapeHtml(d.hodName)}</td>
+                    <td>${d.titleCount}</td>
+                    <td>${d.totalCopies}</td>
+                    <td><span class="badge bg-success-subtle text-success-emphasis">${d.availableCopies}</span></td>
+                    <td>${d.studentCount}</td>
+                    <td><a class="btn btn-sm btn-outline-primary" href="catalog.html?dept=${encodeURIComponent(d.deptCode)}">Browse Books</a></td>
+                </tr>
+            `).join("");
+        } catch (err) {
+            showToast("Could not load live library statistics: " + err.message, "danger");
+        }
+    });
+</script>
+</body>
+</html>

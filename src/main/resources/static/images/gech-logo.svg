@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="GECH Emblem">
+  <defs>
+    <linearGradient id="gechNavy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#103A70"/>
+      <stop offset="100%" stop-color="#071F40"/>
+    </linearGradient>
+    <linearGradient id="gechGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7DC7E"/>
+      <stop offset="100%" stop-color="#C69200"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="104" height="104" rx="22" fill="url(#gechNavy)" stroke="url(#gechGold)" stroke-width="4"/>
+  <!-- Open Book Icon -->
+  <path d="M28 46 Q44 38 60 48 Q76 38 92 46 L92 78 Q76 70 60 80 Q44 70 28 78 Z" fill="rgba(255,255,255,0.14)" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/>
+  <line x1="60" y1="48" x2="60" y2="80" stroke="url(#gechGold)" stroke-width="2.4"/>
+  <!-- Gear / Engineering Arc -->
+  <circle cx="60" cy="31" r="7" fill="none" stroke="url(#gechGold)" stroke-width="2.4"/>
+  <circle cx="60" cy="31" r="2.5" fill="#F7DC7E"/>
+  <text x="60" y="99" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#F7DC7E" letter-spacing="1.5">GECH</text>
+</svg>
