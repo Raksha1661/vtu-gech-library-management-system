@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B2D5C">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.json">
     <title>Librarian / Admin Dashboard | VTU GECH Library</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
@@ -21,10 +24,12 @@
         <div class="p-3">
             <ul class="nav flex-column gap-1" id="adminSidebarNav">
                 <li class="nav-item"><a class="nav-link active" href="#" data-section="secOverview"><i class="bi bi-speedometer2 me-2"></i>Dashboard Overview</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" data-section="secFineScanner"><i class="bi bi-qr-code-scan me-2"></i>Fine Scanner (QR)</a></li>
                 <li class="nav-item"><a class="nav-link" href="#" data-section="secRequests"><i class="bi bi-check2-circle me-2"></i>Approve Requests &amp; Returns</a></li>
                 <li class="nav-item"><a class="nav-link" href="#" data-section="secBooks"><i class="bi bi-book me-2"></i>Manage Books (CRUD)</a></li>
                 <li class="nav-item"><a class="nav-link" href="#" data-section="secStudents"><i class="bi bi-mortarboard me-2"></i>Manage Students</a></li>
                 <li class="nav-item"><a class="nav-link" href="#" data-section="secTeachers"><i class="bi bi-person-workspace me-2"></i>Manage Teachers</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" data-section="secFeedback"><i class="bi bi-chat-square-quote me-2"></i>Student Feedback</a></li>
                 <li class="nav-item"><a class="nav-link" href="reports.html"><i class="bi bi-file-earmark-pdf me-2"></i>Reports &amp; PDF Export</a></li>
                 <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house-door me-2"></i>VTU Home</a></li>
             </ul>
@@ -90,12 +95,74 @@
                 </div>
 
                 <!-- Due Date & Overdue Alerts -->
-                <div class="card shadow-sm border-0 mb-4">
-                    <div class="card-header bg-vtu-blue text-white fw-bold d-flex justify-content-between align-items-center">
-                        <span><i class="bi bi-bell-fill text-gold me-2"></i>Overdue &amp; Upcoming Due Date Alerts</span>
-                        <span class="badge bg-gold text-dark" id="admFineTotal">Total Fines Collected: ₹0.00</span>
+                <div class="row g-4 mb-4">
+                    <div class="col-lg-8">
+                        <div class="card shadow-sm border-0 h-100">
+                            <div class="card-header bg-vtu-blue text-white fw-bold d-flex justify-content-between align-items-center">
+                                <span><i class="bi bi-bell-fill text-gold me-2"></i>Overdue &amp; Upcoming Due Date Alerts</span>
+                                <span class="badge bg-gold text-dark" id="admFineTotal">Total Fines Collected: ₹0.00</span>
+                            </div>
+                            <div class="card-body" id="admNotificationsList">Loading notifications...</div>
+                        </div>
                     </div>
-                    <div class="card-body" id="admNotificationsList">Loading notifications...</div>
+                    <div class="col-lg-4">
+                        <div class="card shadow-sm border-0 h-100">
+                            <div class="card-header bg-vtu-blue text-white fw-bold">
+                                <i class="bi bi-phone-fill text-gold me-2"></i>Open on Mobile Phone
+                            </div>
+                            <div class="card-body text-center">
+                                <div class="d-inline-block p-2 bg-white rounded border mb-2">
+                                    <div id="mobileAccessQr"></div>
+                                </div>
+                                <div class="small fw-semibold text-vtu-blue mb-1">Scan on same Wi-Fi / Hotspot</div>
+                                <code class="small d-block text-break" id="mobileAccessUrl">Detecting LAN URL...</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: QR & Barcode Fine Collection Scanner -->
+            <section id="secFineScanner" class="admin-sec d-none">
+                <div class="row g-4">
+                    <div class="col-lg-5">
+                        <div class="card shadow-sm border-0 h-100">
+                            <div class="card-header bg-vtu-blue text-white fw-bold">
+                                <i class="bi bi-upc-scan text-gold me-2"></i>Scan Book Barcode / QR or Enter ID
+                            </div>
+                            <div class="card-body">
+                                <form id="fineScanForm" class="input-group mb-3">
+                                    <input type="text" id="fineScanInput" class="form-control" placeholder="Book ID (CS-S5-002) or USN (4GH23CS001)" required>
+                                    <button class="btn btn-vtu fw-semibold" type="submit">Lookup Fine</button>
+                                </form>
+                                <div class="d-flex gap-2 mb-3">
+                                    <button type="button" class="btn btn-sm btn-gold fw-semibold" id="startCamScanBtn">
+                                        <i class="bi bi-camera-video-fill me-1"></i>Start Camera Scanner
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-outline-danger d-none" id="stopCamScanBtn">
+                                        <i class="bi bi-stop-circle me-1"></i>Stop Camera
+                                    </button>
+                                </div>
+                                <div id="camReader" class="rounded overflow-hidden border bg-dark" style="min-height: 40px;"></div>
+                                <div class="small text-muted mt-2">
+                                    Tip: Test quickly with <code>CS-S5-002</code>, <code>AI-S5-002</code>, or <code>4GH23CS001</code>.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="card shadow-sm border-0 h-100">
+                            <div class="card-header bg-vtu-blue text-white fw-bold">
+                                <i class="bi bi-qr-code text-gold me-2"></i>Fine Calculation &amp; UPI QR Payment Collector
+                            </div>
+                            <div class="card-body" id="fineScanResultBody">
+                                <div class="text-center text-muted py-5">
+                                    <i class="bi bi-qr-code-scan display-4 d-block mb-2 text-vtu-gold"></i>
+                                    Scan a Book ID, Issue ID, or Student USN to calculate overdue fine and generate a UPI QR code.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -187,6 +254,23 @@
                             <tr><th>Teacher ID</th><th>Full Name</th><th>Designation</th><th>Department</th><th>Email</th><th>Phone</th><th>Actions</th></tr>
                             </thead>
                             <tbody id="admTeachersBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            <!-- Section: Student Feedback -->
+            <section id="secFeedback" class="admin-sec d-none">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-vtu-blue text-white d-flex justify-content-between align-items-center">
+                        <span class="fw-bold"><i class="bi bi-chat-square-heart-fill text-gold me-2"></i>Student Logout Feedback</span>
+                        <span class="badge bg-gold text-dark" id="admAvgRating">Avg Rating: -- / 5</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                            <tr><th>ID</th><th>Student</th><th>Rating</th><th>Category</th><th>Comments</th><th>Submitted At</th></tr>
+                            </thead>
+                            <tbody id="admFeedbackBody"></tbody>
                         </table>
                     </div>
                 </div>
@@ -299,9 +383,12 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script src="js/app.js"></script>
 <script>
     let bookModalObj, studentModalObj, teacherModalObj;
+    let html5QrScanner = null;
 
     document.addEventListener("DOMContentLoaded", async () => {
         initSidebarToggle();
@@ -314,6 +401,7 @@
         teacherModalObj = new bootstrap.Modal(document.getElementById("teacherModal"));
 
         await refreshAllAdminData();
+        await loadMobileAccessQr();
 
         document.querySelectorAll("#adminSidebarNav a[data-section]").forEach(link => {
             link.addEventListener("click", (e) => {
@@ -328,10 +416,16 @@
         document.getElementById("bookForm").addEventListener("submit", saveBook);
         document.getElementById("studentForm").addEventListener("submit", saveStudent);
         document.getElementById("teacherForm").addEventListener("submit", saveTeacher);
+        document.getElementById("fineScanForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            lookupFineByScan(document.getElementById("fineScanInput").value);
+        });
+        document.getElementById("startCamScanBtn").addEventListener("click", startCameraScanner);
+        document.getElementById("stopCamScanBtn").addEventListener("click", stopCameraScanner);
     });
 
     async function refreshAllAdminData() {
-        await Promise.all([loadStatsAndAlerts(), loadAdminIssues(), loadAdminBooks(), loadAdminStudents(), loadAdminTeachers()]);
+        await Promise.all([loadStatsAndAlerts(), loadAdminIssues(), loadAdminBooks(), loadAdminStudents(), loadAdminTeachers(), loadStudentFeedback()]);
     }
 
     async function loadStatsAndAlerts() {
@@ -619,6 +713,138 @@
             await refreshAllAdminData();
         } catch (err) {
             showToast(err.message, "danger");
+        }
+    }
+
+    async function loadMobileAccessQr() {
+        try {
+            const info = await apiFetch("/api/dashboard/server-info");
+            const url = info.primaryMobileUrl || window.location.origin + "/index.html";
+            document.getElementById("mobileAccessUrl").textContent = url;
+            const qrEl = document.getElementById("mobileAccessQr");
+            qrEl.innerHTML = "";
+            new QRCode(qrEl, { text: url, width: 132, height: 132, colorDark: "#0B2D5C", colorLight: "#ffffff" });
+        } catch (e) {
+            document.getElementById("mobileAccessUrl").textContent = window.location.origin + "/index.html";
+        }
+    }
+
+    async function lookupFineByScan(rawCode) {
+        const code = (rawCode || "").trim();
+        if (!code) return;
+        const container = document.getElementById("fineScanResultBody");
+        try {
+            const matches = await apiFetch(`/api/issues/scan?code=${encodeURIComponent(code)}`);
+            if (!matches.length) {
+                container.innerHTML = `<div class="alert alert-info mb-0">No active issued books matched <code>${escapeHtml(code)}</code>.</div>`;
+                return;
+            }
+            container.innerHTML = matches.map((m, idx) => {
+                const fine = Number(m.estimatedFine || 0).toFixed(2);
+                const upiUrl = `upi://pay?pa=gechlibrary@sbi&pn=GECH%20Central%20Library&am=${fine}&cu=INR&tn=${encodeURIComponent("Fine " + m.bookId + " " + m.borrowerId)}`;
+                return `
+                <div class="border rounded-3 p-3 mb-3">
+                    <div class="row align-items-center g-3">
+                        <div class="col-md-7">
+                            <span class="badge bg-vtu-blue mb-1">Issue #${m.issueId}</span>
+                            <h5 class="fw-bold mb-1">${escapeHtml(m.bookName)}</h5>
+                            <div class="small text-muted mb-2">
+                                Book ID: <code>${escapeHtml(m.bookId)}</code> | Borrower: <strong>${escapeHtml(m.borrowerName)}</strong> (${escapeHtml(m.borrowerId)})
+                            </div>
+                            <div class="small mb-2">Due Date: <strong>${escapeHtml(m.dueDate || "-")}</strong> | Overdue: <strong class="${m.daysOverdue > 0 ? 'text-danger' : 'text-success'}">${m.daysOverdue} day(s)</strong></div>
+                            <div class="h4 fw-bold ${m.daysOverdue > 0 ? 'text-danger' : 'text-success'} mb-3">Fine Due: ₹${fine}</div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button class="btn btn-sm btn-success fw-semibold" onclick="collectFine(${m.issueId}, 'UPI QR Scanner')">
+                                    <i class="bi bi-qr-code-scan me-1"></i>Collect via UPI QR &amp; Return
+                                </button>
+                                <button class="btn btn-sm btn-outline-primary fw-semibold" onclick="collectFine(${m.issueId}, 'Cash Counter')">
+                                    <i class="bi bi-cash me-1"></i>Collect Cash &amp; Return
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-5 text-center">
+                            <div class="d-inline-block p-2 bg-white rounded border">
+                                <div id="libFineQr_${idx}" data-upi="${escapeHtml(upiUrl)}"></div>
+                            </div>
+                            <div class="small text-muted mt-1">Student scans to pay ₹${fine}</div>
+                        </div>
+                    </div>
+                </div>`;
+            }).join("");
+
+            matches.forEach((m, idx) => {
+                const el = document.getElementById(`libFineQr_${idx}`);
+                if (el) {
+                    new QRCode(el, { text: el.dataset.upi, width: 136, height: 136, colorDark: "#0B2D5C", colorLight: "#ffffff" });
+                }
+            });
+        } catch (err) {
+            container.innerHTML = `<div class="alert alert-danger mb-0">${escapeHtml(err.message)}</div>`;
+        }
+    }
+
+    async function collectFine(issueId, method) {
+        try {
+            const res = await apiFetch(`/api/issues/${issueId}/collect-fine`, {
+                method: "POST",
+                body: JSON.stringify({ paymentMethod: method, txnRef: "LIB-" + Date.now().toString().slice(-6) })
+            });
+            showToast(res.message, "success");
+            document.getElementById("fineScanResultBody").innerHTML = `<div class="alert alert-success mb-0"><i class="bi bi-check-circle-fill me-2"></i>${escapeHtml(res.message)}</div>`;
+            await refreshAllAdminData();
+        } catch (err) {
+            showToast(err.message, "danger");
+        }
+    }
+
+    async function startCameraScanner() {
+        const startBtn = document.getElementById("startCamScanBtn");
+        const stopBtn = document.getElementById("stopCamScanBtn");
+        try {
+            html5QrScanner = new Html5Qrcode("camReader");
+            startBtn.classList.add("d-none");
+            stopBtn.classList.remove("d-none");
+            await html5QrScanner.start(
+                { facingMode: "environment" },
+                { fps: 10, qrbox: { width: 220, height: 150 } },
+                (decodedText) => {
+                    document.getElementById("fineScanInput").value = decodedText;
+                    lookupFineByScan(decodedText);
+                    stopCameraScanner();
+                }
+            );
+        } catch (err) {
+            showToast("Camera unavailable (" + err + "). You can type or use a USB barcode scanner.", "warning");
+            startBtn.classList.remove("d-none");
+            stopBtn.classList.add("d-none");
+        }
+    }
+
+    async function stopCameraScanner() {
+        if (html5QrScanner) {
+            try { await html5QrScanner.stop(); } catch {}
+            html5QrScanner = null;
+        }
+        document.getElementById("startCamScanBtn").classList.remove("d-none");
+        document.getElementById("stopCamScanBtn").classList.add("d-none");
+    }
+
+    async function loadStudentFeedback() {
+        try {
+            const data = await apiFetch("/api/feedback");
+            document.getElementById("admAvgRating").textContent = `Avg Rating: ${data.averageRating || 0} / 5 (${data.count || 0})`;
+            const items = data.items || [];
+            document.getElementById("admFeedbackBody").innerHTML = items.length ? items.map(f => `
+                <tr>
+                    <td>#${f.feedbackId}</td>
+                    <td><strong>${escapeHtml(f.studentName)}</strong><br><small class="text-muted">${escapeHtml(f.studentId)}</small></td>
+                    <td class="text-warning fw-bold">${"★".repeat(f.rating)}${"☆".repeat(5 - f.rating)} (${f.rating}/5)</td>
+                    <td><span class="badge bg-primary-subtle text-primary-emphasis">${escapeHtml(f.category)}</span></td>
+                    <td>${escapeHtml(f.comments || "-")}</td>
+                    <td class="small text-muted">${escapeHtml(f.submittedAt || "")}</td>
+                </tr>`).join("") : `<tr><td colspan="6" class="text-center py-4 text-muted">No student logout feedback submitted yet.</td></tr>`;
+        } catch (err) {
+            console.warn(err);
         }
     }
 </script>

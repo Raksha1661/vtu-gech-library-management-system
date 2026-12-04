@@ -176,4 +176,51 @@ public class IssueReturnController {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of("success", false, "message", e.getMessage()));
         }
     }
+
+    @GetMapping("/scan")
+    public ResponseEntity<?> scanCodeForFine(@RequestParam String code, HttpSession session) {
+        String role = (String) session.getAttribute("USER_ROLE");
+        if (role == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Please log in first."));
+        }
+        try {
+            var matches = issueReturnDAO.findActiveIssuesByScanCode(code);
+            if ("STUDENT".equals(role) || "TEACHER".equals(role)) {
+                String uid = (String) session.getAttribute("USER_ID");
+                matches = matches.stream()
+                        .filter(m -> uid != null && uid.equalsIgnoreCase(m.getBorrowerId()))
+                        .toList();
+            }
+            return ResponseEntity.ok(matches);
+        } catch (SQLException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of("error", e.getMessage()));
+        }
+    }
+
+    @PostMapping("/{issueId}/collect-fine")
+    public ResponseEntity<?> collectFineAndReturn(@PathVariable int issueId, @RequestBody(required = false) Map<String, String> payload, HttpSession session) {
+        String role = (String) session.getAttribute("USER_ROLE");
+        if (role == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("success", false, "message", "Please log in first."));
+        }
+        Integer librarianId = "LIBRARIAN".equals(role)
+                ? Integer.parseInt((String) session.getAttribute("USER_ID"))
+                : null;
+        String paymentMethod = payload != null ? payload.getOrDefault("paymentMethod", "UPI QR Scanner") : "UPI QR Scanner";
+        String txnRef = payload != null ? payload.getOrDefault("txnRef", "QR-" + System.currentTimeMillis() % 1000000) : "QR-PAID";
+        String remarks = "Fine settled via " + paymentMethod + " (Ref: " + txnRef + ")";
+        try {
+            BookReturn br = issueReturnDAO.returnBook(issueId, librarianId, remarks);
+            if (br == null) {
+                return ResponseEntity.badRequest().body(Map.of("success", false, "message", "Issue record not eligible for fine collection/return."));
+            }
+            return ResponseEntity.ok(Map.of(
+                    "success", true,
+                    "message", "Fine of Rs. " + br.getFineAmount() + " collected via " + paymentMethod + " & book returned!",
+                    "returnRecord", br
+            ));
+        } catch (SQLException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of("success", false, "message", e.getMessage()));
+        }
+    }
 }

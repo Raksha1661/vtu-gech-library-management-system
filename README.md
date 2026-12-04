@@ -143,7 +143,27 @@ Open your browser and visit:
 
 ---
 
-## 5. Project Credits
+## 5. New Features: Fine QR Scanner, Logout Feedback & Phone Deployment
+
+### A. QR & Barcode Fine Collection Scanner
+- **Student Portal:** On `student-dashboard.html`, overdue books show a **Pay Fine (QR)** button that opens a scannable UPI QR Code (`gechlibrary@sbi`) + mobile **Open UPI App** button + **Confirm Payment & Return Book**.
+- **Librarian Portal:** On `librarian-dashboard.html` → **Fine Scanner (QR)**, the librarian can scan a Book Barcode/QR with a camera (or type Book ID / Student USN / Issue ID like `CS-S5-002` or `4GH23CS001`) to compute overdue fines (`₹5/day`), show a scannable UPI QR Code, and mark the fine collected & book returned.
+
+### B. Student Logout Feedback
+- Whenever a **Student** logs out, the portal automatically opens `feedback.html` to collect a **1–5 Star Rating**, feedback category, and comments (saved into the `Library_Feedback` MySQL table).
+- Librarians can view all submitted feedback and the average rating under **Librarian Dashboard → Student Feedback**.
+
+### C. Deploy / Open on a Phone (Mobile PWA)
+1. **Connect Phone & Laptop to the same Wi-Fi or Mobile Hotspot.**
+2. Start MySQL (XAMPP) and run `LibraryApplication.java` in VS Code.
+3. Log in as Librarian (`librarian` / `admin123`) → check the **Open on Mobile Phone** QR card on the Dashboard Overview (or run `ipconfig` in PowerShell to get your laptop's IPv4 address, e.g., `192.168.1.15`).
+4. Scan the QR code with your phone camera (or open `http://<YOUR_LAPTOP_IP>:8080/index.html` in Chrome on Android / Safari on iPhone).
+5. Tap **Browser Menu (⋮) → Add to Home Screen / Install App** to install **GECH Library** as a full-screen mobile app (`manifest.json`).
+   *(If Windows Firewall blocks the phone from connecting, run `netsh advfirewall firewall add rule name="VTU Library 8080" dir=in action=allow protocol=TCP localport=8080` in Administrator PowerShell.)*
+
+---
+
+## 6. Project Credits
 
 - **Principal:** Principal, Government Engineering College, Hassan
 - **Guide/Teacher:** [Teacher Name]

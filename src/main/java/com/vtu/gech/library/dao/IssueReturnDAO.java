@@ -455,6 +455,40 @@ public class IssueReturnDAO {
         return notifications;
     }
 
+    /**
+     * Looks up currently ISSUED books matching a scanned Book ID, Student/Teacher ID, or numeric Issue ID.
+     */
+    public List<BookIssue> findActiveIssuesByScanCode(String scanCode) throws SQLException {
+        if (scanCode == null || scanCode.isBlank()) {
+            return List.of();
+        }
+        String trimmed = scanCode.trim();
+        Integer numericId = null;
+        try {
+            numericId = Integer.parseInt(trimmed.replace("#", ""));
+        } catch (NumberFormatException ignored) {
+        }
+
+        String sql = ISSUE_SELECT + """
+                WHERE bi.status = 'ISSUED'
+                  AND (UPPER(bi.book_id) = UPPER(?) OR UPPER(bi.borrower_id) = UPPER(?) OR bi.issue_id = ?)
+                ORDER BY bi.due_date ASC
+                """;
+        List<BookIssue> list = new ArrayList<>();
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, trimmed);
+            ps.setString(2, trimmed);
+            ps.setInt(3, numericId != null ? numericId : -1);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    list.add(mapIssue(rs));
+                }
+            }
+        }
+        return list;
+    }
+
     private BookIssue mapIssue(ResultSet rs) throws SQLException {
         BookIssue bi = new BookIssue();
         bi.setIssueId(rs.getInt("issue_id"));

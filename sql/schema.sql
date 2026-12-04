@@ -123,6 +123,17 @@ CREATE TABLE Book_Return (
     CONSTRAINT fk_return_librarian FOREIGN KEY (received_by) REFERENCES Librarians(librarian_id) ON DELETE SET NULL ON UPDATE CASCADE
 );
 
+-- 9. Library_Feedback Table (Student Logout Feedback)
+CREATE TABLE IF NOT EXISTS Library_Feedback (
+    feedback_id INT PRIMARY KEY AUTO_INCREMENT,
+    student_id VARCHAR(20) NOT NULL,
+    student_name VARCHAR(100) NOT NULL,
+    rating INT NOT NULL CHECK (rating BETWEEN 1 AND 5),
+    category VARCHAR(60) NOT NULL DEFAULT 'Overall Experience',
+    comments TEXT NULL,
+    submitted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
 -- Helpful Indexes for Fast Search & Reporting
 CREATE INDEX idx_books_dept_sem ON Books (dept_id, semester_id);
 CREATE INDEX idx_books_name ON Books (book_name);

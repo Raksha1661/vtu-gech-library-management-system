@@ -100,12 +100,19 @@ async function requireRole(expectedRole) {
 }
 
 async function logoutUser() {
+    let wasStudent = false;
     try {
+        const session = await apiFetch("/api/auth/session");
+        if (session && session.authenticated && session.role === "STUDENT") {
+            wasStudent = true;
+            sessionStorage.setItem("logout_student_id", session.userId || "STUDENT");
+            sessionStorage.setItem("logout_student_name", session.userName || "GECH Student");
+        }
         await apiFetch("/api/auth/logout", { method: "POST" });
     } catch (e) {
         console.warn(e);
     }
-    window.location.href = "login.html";
+    window.location.href = wasStudent ? "feedback.html" : "login.html";
 }
 
 function initSidebarToggle() {

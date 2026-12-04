@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B2D5C">
+    <link rel="manifest" href="manifest.json">
+    <title>Student Logout Feedback | VTU GECH Library</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100">
+<nav class="navbar navbar-expand-lg navbar-dark vtu-navbar">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+            <img src="images/gech-logo.svg" alt="GECH Logo" width="38" height="38">
+            <div>
+                <div class="fw-bold lh-1">GECH Library Portal</div>
+                <small class="text-gold" style="font-size: 0.72rem;">Student Feedback</small>
+            </div>
+        </a>
+        <button id="darkModeToggle" class="btn btn-sm btn-outline-light" type="button"><i class="bi bi-moon-stars-fill"></i></button>
+    </div>
+</nav>
+
+<main class="container py-5 flex-grow-1">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden fade-in-up">
+                <div class="card-header bg-vtu-blue text-white text-center py-4">
+                    <i class="bi bi-chat-heart-fill text-gold fs-1 mb-2 d-block"></i>
+                    <h1 class="h4 fw-bold mb-1">You Have Logged Out Safely</h1>
+                    <p class="small text-gold mb-0">Help improve Government Engineering College, Hassan Central Library</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5" id="feedbackFormWrap">
+                    <div class="alert alert-primary py-2 small mb-4">
+                        <i class="bi bi-person-check-fill me-1"></i>
+                        Session ended for: <strong id="fbStudentDisplay">GECH Student</strong>
+                    </div>
+
+                    <form id="studentFeedbackForm">
+                        <div class="mb-4 text-center">
+                            <label class="form-label fw-bold d-block mb-2">How was your library portal experience?</label>
+                            <div class="d-inline-flex gap-2 fs-2" id="starRatingGroup" role="radiogroup">
+                                <i class="bi bi-star-fill star-btn text-warning" data-val="1" style="cursor:pointer;"></i>
+                                <i class="bi bi-star-fill star-btn text-warning" data-val="2" style="cursor:pointer;"></i>
+                                <i class="bi bi-star-fill star-btn text-warning" data-val="3" style="cursor:pointer;"></i>
+                                <i class="bi bi-star-fill star-btn text-warning" data-val="4" style="cursor:pointer;"></i>
+                                <i class="bi bi-star-fill star-btn text-warning" data-val="5" style="cursor:pointer;"></i>
+                            </div>
+                            <div class="small text-muted mt-1" id="ratingLabel">5 / 5 — Excellent</div>
+                            <input type="hidden" id="fbRating" value="5">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Feedback Area</label>
+                            <select class="form-select" id="fbCategory">
+                                <option value="Overall Library Portal">Overall Library Portal</option>
+                                <option value="Book Availability & Syllabus">Book Availability &amp; Syllabus</option>
+                                <option value="Search & Department Catalog">Search &amp; Department Catalog</option>
+                                <option value="UPI QR Fine Scanner">UPI QR Fine Scanner</option>
+                                <option value="Mobile Experience">Mobile Experience</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Your Suggestions / Comments</label>
+                            <textarea class="form-control" id="fbComments" rows="3" placeholder="Share any suggestions, missing books, or feedback for GECH Central Library..."></textarea>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-vtu btn-lg fw-semibold">
+                                <i class="bi bi-send-check-fill me-1"></i>Submit Feedback
+                            </button>
+                            <a href="login.html" class="btn btn-outline-secondary">Skip &amp; Return to Login</a>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card-body p-5 text-center d-none" id="feedbackThankYou">
+                    <i class="bi bi-check-circle-fill text-success display-4 mb-3 d-block"></i>
+                    <h2 class="h4 fw-bold text-vtu-blue mb-2">Thank You for Your Feedback!</h2>
+                    <p class="text-muted mb-4">Your rating and comments have been saved for the GECH Librarian &amp; Academic Team.</p>
+                    <div class="d-flex justify-content-center gap-2 flex-wrap">
+                        <a href="login.html" class="btn btn-vtu fw-semibold px-4">Back to Login</a>
+                        <a href="index.html" class="btn btn-gold fw-semibold px-4">VTU Home</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script>
+    const RATING_TEXTS = {
+        1: "1 / 5 — Needs Improvement",
+        2: "2 / 5 — Fair",
+        3: "3 / 5 — Good",
+        4: "4 / 5 — Very Good",
+        5: "5 / 5 — Excellent"
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const studentId = sessionStorage.getItem("logout_student_id") || "STUDENT";
+        const studentName = sessionStorage.getItem("logout_student_name") || "GECH Student";
+        document.getElementById("fbStudentDisplay").textContent = `${studentName} (${studentId})`;
+
+        const stars = document.querySelectorAll(".star-btn");
+        stars.forEach(star => {
+            star.addEventListener("click", () => {
+                const val = Number(star.dataset.val);
+                document.getElementById("fbRating").value = val;
+                document.getElementById("ratingLabel").textContent = RATING_TEXTS[val];
+                stars.forEach(s => {
+                    const active = Number(s.dataset.val) <= val;
+                    s.classList.toggle("text-warning", active);
+                    s.classList.toggle("text-secondary", !active);
+                    s.classList.toggle("opacity-50", !active);
+                });
+            });
+        });
+
+        document.getElementById("studentFeedbackForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const payload = {
+                studentId,
+                studentName,
+                rating: Number(document.getElementById("fbRating").value),
+                category: document.getElementById("fbCategory").value,
+                comments: document.getElementById("fbComments").value.trim()
+            };
+            try {
+                await apiFetch("/api/feedback", { method: "POST", body: JSON.stringify(payload) });
+                sessionStorage.removeItem("logout_student_id");
+                sessionStorage.removeItem("logout_student_name");
+                document.getElementById("feedbackFormWrap").classList.add("d-none");
+                document.getElementById("feedbackThankYou").classList.remove("d-none");
+            } catch (err) {
+                showToast(err.message, "danger");
+            }
+        });
+    });
+</script>
+</body>
+</html>

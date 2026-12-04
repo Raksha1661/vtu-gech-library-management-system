@@ -8,7 +8,13 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.net.Inet4Address;
+import java.net.InetAddress;
+import java.net.NetworkInterface;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Enumeration;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -44,6 +50,33 @@ public class DashboardController {
         return ResponseEntity.ok(Map.of(
                 "application", "VTU Library Management System - GECH",
                 "databaseConnected", dbConnected
+        ));
+    }
+
+    @GetMapping("/server-info")
+    public ResponseEntity<?> serverInfo() {
+        List<String> urls = new ArrayList<>();
+        try {
+            Enumeration<NetworkInterface> interfaces = NetworkInterface.getNetworkInterfaces();
+            while (interfaces.hasMoreElements()) {
+                NetworkInterface ni = interfaces.nextElement();
+                if (!ni.isUp() || ni.isLoopback() || ni.isVirtual()) continue;
+                Enumeration<InetAddress> addrs = ni.getInetAddresses();
+                while (addrs.hasMoreElements()) {
+                    InetAddress addr = addrs.nextElement();
+                    if (addr instanceof Inet4Address && !addr.isLoopbackAddress()) {
+                        urls.add("http://" + addr.getHostAddress() + ":8080/index.html");
+                    }
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        if (urls.isEmpty()) {
+            urls.add("http://localhost:8080/index.html");
+        }
+        return ResponseEntity.ok(Map.of(
+                "mobileUrls", urls,
+                "primaryMobileUrl", urls.get(0)
         ));
     }
 }
